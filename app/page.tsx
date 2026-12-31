@@ -1,6 +1,6 @@
 import Dashboard from "@/components/Dashboard";
-import { featured, hackathons } from "@/data/hackathons";
+import { events, featuredEvent } from "@/data/events";
 
 export default function Home() {
-  return <Dashboard featured={featured} hackathons={hackathons} />;
+  return <Dashboard featuredEvent={featuredEvent} events={events} />;
 }

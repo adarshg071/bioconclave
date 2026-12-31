@@ -1,99 +1,37 @@
-import {
-  ArrowUpRight,
-  CalendarDays,
-  LayoutGrid,
-  MapPin,
-  Timer,
-  Trophy,
-} from "lucide-react";
+import { ArrowDown } from "lucide-react";
 import Logo from "@/components/Logo";
-import { Button } from "@/components/ui/button";
-import { Separator } from "@/components/ui/separator";
-import type { Hackathon } from "@/data/hackathons";
 
-function formatShort(iso: string) {
-  return new Intl.DateTimeFormat("en-IN", {
-    day: "numeric",
-    month: "short",
-    year: "numeric",
-    timeZone: "Asia/Kolkata",
-  }).format(new Date(iso));
-}
+const navLink =
+  "rounded-lg px-3 py-2 font-heading text-sm font-bold text-muted-foreground transition-colors hover:bg-ink hover:text-paper";
 
-export default function Nav({
-  hackathon,
-  registerUrl,
-}: {
-  hackathon: Hackathon;
-  registerUrl: string;
-}) {
-  const facts = [
-    { icon: CalendarDays, label: "Registration ends", value: formatShort(hackathon.registrationEnd) },
-    { icon: Trophy, label: "Prize pool", value: hackathon.prize },
-    { icon: MapPin, label: "Venue", value: hackathon.venue },
-  ];
-
+export default function Nav() {
   return (
-    <aside className="sticky top-0 hidden h-svh flex-col gap-6 overflow-y-auto border-r border-border/70 bg-sidebar/60 px-5 py-6 backdrop-blur lg:flex">
-      <Logo />
+    <header className="sticky top-0 z-40 border-b-2 border-ink bg-background/95 backdrop-blur-md">
+      <div className="mx-auto flex h-16 w-full max-w-[1240px] items-center gap-1.5 px-3 sm:h-[4.5rem] sm:gap-6 sm:px-8 lg:px-12">
+        <Logo />
 
-      <Separator />
-
-      <nav aria-label="Primary" className="flex flex-col gap-1">
-        <p className="mb-2 px-3 font-mono text-[10px] uppercase tracking-[0.2em] text-muted-foreground">
-          Navigate
-        </p>
-        <Button
-          variant="ghost"
-          size="lg"
-          asChild
-          className="h-10 justify-start gap-3 px-3 text-sm font-medium text-muted-foreground hover:text-foreground"
-        >
-          <a href="#countdown">
-            <Timer />
+        <nav aria-label="Primary" className="ml-2 hidden items-center gap-1 md:flex">
+          <a href="#countdown" className={navLink}>
             Countdown
           </a>
-        </Button>
-        <Button
-          variant="ghost"
-          size="lg"
-          asChild
-          className="h-10 justify-start gap-3 px-3 text-sm font-medium text-muted-foreground hover:text-foreground"
-        >
-          <a href="#hackathons">
-            <LayoutGrid />
-            Hackathons
+          <a href="#register" className={navLink}>
+            Register
           </a>
-        </Button>
-      </nav>
+          <a href="#events" className={navLink}>
+            Events
+          </a>
+        </nav>
 
-      <div className="mt-auto flex flex-col gap-5">
-        <div className="rounded-xl border border-border/70 bg-background/50 p-4">
-          <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-muted-foreground">
-            Event snapshot
-          </p>
-          <dl className="mt-3 flex flex-col gap-3">
-            {facts.map(({ icon: Icon, label, value }) => (
-              <div key={label} className="flex items-start gap-2.5">
-                <Icon className="mt-0.5 size-4 shrink-0 text-primary" />
-                <div className="min-w-0">
-                  <dt className="font-mono text-[10px] uppercase tracking-[0.14em] text-muted-foreground">
-                    {label}
-                  </dt>
-                  <dd className="mt-0.5 text-sm leading-snug text-foreground">{value}</dd>
-                </div>
-              </div>
-            ))}
-          </dl>
+        <div className="ml-auto flex items-center gap-2 sm:gap-4">
+          <a
+            href="#register"
+            className="inline-flex h-10 items-center gap-1.5 rounded-xl border-2 border-ink bg-ink px-3.5 font-heading text-sm font-bold text-paper shadow-[3px_3px_0_0_var(--flame)] transition-all duration-150 hover:-translate-y-0.5 hover:shadow-[5px_5px_0_0_var(--flame)] active:translate-y-0 active:shadow-[1px_1px_0_0_var(--flame)] sm:px-4"
+          >
+            Register
+            <ArrowDown aria-hidden="true" className="size-4" />
+          </a>
         </div>
-
-        <Button size="lg" asChild className="h-10 w-full justify-between px-4">
-          <a href={registerUrl}>
-            Register now
-            <ArrowUpRight />
-          </a>
-        </Button>
       </div>
-    </aside>
+    </header>
   );
 }

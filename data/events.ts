@@ -1,38 +1,36 @@
 // ---------------------------------------------------------------------------
-// Edit everything about the event here: dates, links, copy.
+// Edit everything about the event here: dates, copy, venue, prize.
 // All dates are ISO strings with an explicit timezone (IST by default).
 // ---------------------------------------------------------------------------
 
-export type HackathonStatus = "open" | "upcoming" | "closed";
+export type EventStatus = "open" | "upcoming" | "closed";
 
-export type Hackathon = {
+export type EventItem = {
   id: string;
   name: string;
   tagline: string;
-  status: HackathonStatus;
+  status: EventStatus;
   statusLabel: string;
-  registrationEnd: string;
-  submissionEnd: string;
-  registrationUrl: string;
-  submissionUrl: string;
+  /** When the event itself begins — this drives the main countdown. */
+  eventStart: string;
+  /** When the event ends. */
+  eventEnd: string;
   tags: string[];
   mode: string;
   venue: string;
   prize: string;
 };
 
-export const hackathons: Hackathon[] = [
+export const events: EventItem[] = [
   {
     id: "bio-conclave",
     name: "Bio-Conclave",
     tagline:
       "A 48-hour sprint at the intersection of biology and engineering — computational biology, medtech and synthetic bio.",
-    status: "open",
-    statusLabel: "Registrations Open",
-    registrationEnd: "2027-01-15T17:00:00+05:30",
-    submissionEnd: "2027-02-15T23:59:59+05:30",
-    registrationUrl: "#",
-    submissionUrl: "#",
+    status: "upcoming",
+    statusLabel: "Registrations opening soon",
+    eventStart: "2027-02-13T09:00:00+05:30",
+    eventEnd: "2027-02-15T09:00:00+05:30",
     tags: ["Computational Biology", "MedTech", "SynBio"],
     mode: "Hybrid",
     venue: "Biotech Dept. Auditorium",
@@ -40,6 +38,7 @@ export const hackathons: Hackathon[] = [
   },
 ];
 
-// First open hackathon is the default featured one on the homepage.
-export const featured: Hackathon =
-  hackathons.find((h) => h.status === "open") ?? hackathons[0];
+// First upcoming (or open) event is the default featured one on the homepage.
+export const featuredEvent: EventItem =
+  events.find((e) => e.status === "upcoming" || e.status === "open") ??
+  events[0];

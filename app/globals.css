@@ -6,8 +6,17 @@
 
 @theme inline {
   --font-heading: var(--font-grotesk);
-  --font-sans: var(--font-sans);
+  --font-serif: var(--font-instrument);
+  --font-sans: var(--font-geist);
   --font-mono: var(--font-jetbrains);
+
+  --color-ink: var(--ink);
+  --color-paper: var(--paper);
+  --color-flame: var(--flame);
+  --color-sun: var(--sun);
+  --color-leaf: var(--leaf);
+  --color-cobalt: var(--cobalt);
+
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
@@ -39,6 +48,7 @@
   --color-card: var(--card);
   --color-foreground: var(--foreground);
   --color-background: var(--background);
+
   --radius-sm: calc(var(--radius) * 0.6);
   --radius-md: calc(var(--radius) * 0.8);
   --radius-lg: var(--radius);
@@ -48,40 +58,52 @@
   --radius-4xl: calc(var(--radius) * 2.6);
 }
 
-:root,
-.dark {
-  --background: oklch(0.145 0.018 245);
-  --foreground: oklch(0.96 0.01 200);
-  --card: oklch(0.185 0.022 240);
-  --card-foreground: oklch(0.96 0.01 200);
-  --popover: oklch(0.185 0.022 240);
-  --popover-foreground: oklch(0.96 0.01 200);
-  --primary: oklch(0.82 0.15 185);
-  --primary-foreground: oklch(0.16 0.03 235);
-  --secondary: oklch(0.25 0.03 235);
-  --secondary-foreground: oklch(0.95 0.01 200);
-  --muted: oklch(0.22 0.02 238);
-  --muted-foreground: oklch(0.68 0.03 215);
-  --accent: oklch(0.25 0.035 225);
-  --accent-foreground: oklch(0.95 0.01 200);
-  --destructive: oklch(0.65 0.2 22);
-  --border: oklch(1 0 0 / 12%);
-  --input: oklch(1 0 0 / 14%);
-  --ring: oklch(0.78 0.14 190);
-  --chart-1: oklch(0.82 0.15 185);
-  --chart-2: oklch(0.78 0.16 155);
-  --chart-3: oklch(0.72 0.13 220);
-  --chart-4: oklch(0.66 0.12 260);
-  --chart-5: oklch(0.85 0.12 120);
-  --radius: 0.85rem;
-  --sidebar: oklch(0.165 0.02 243);
-  --sidebar-foreground: oklch(0.96 0.01 200);
-  --sidebar-primary: oklch(0.82 0.15 185);
-  --sidebar-primary-foreground: oklch(0.16 0.03 235);
-  --sidebar-accent: oklch(0.24 0.03 230);
-  --sidebar-accent-foreground: oklch(0.95 0.01 200);
-  --sidebar-border: oklch(1 0 0 / 12%);
-  --sidebar-ring: oklch(0.78 0.14 190);
+/*
+ * "Riso Lab, after dark" theme — warm espresso paper, bone-white ink,
+ * vermilion ink blocks. Same print-poster look as before, just on the
+ * darker side: deep charcoal surfaces, cream outlines and hard offset
+ * shadows, flat saturated accents, no glass.
+ */
+:root {
+  --paper: oklch(0.175 0.014 58);
+  --ink: oklch(0.935 0.024 86);
+  --flame: oklch(0.685 0.22 35);
+  --sun: oklch(0.825 0.165 88);
+  --leaf: oklch(0.7 0.15 150);
+  --cobalt: oklch(0.62 0.18 262);
+
+  --background: var(--paper);
+  --foreground: var(--ink);
+  --card: oklch(0.225 0.016 58);
+  --card-foreground: var(--ink);
+  --popover: oklch(0.225 0.016 58);
+  --popover-foreground: var(--ink);
+  --primary: var(--flame);
+  --primary-foreground: oklch(0.16 0.012 55);
+  --secondary: oklch(0.28 0.018 58);
+  --secondary-foreground: var(--ink);
+  --muted: oklch(0.265 0.016 58);
+  --muted-foreground: oklch(0.735 0.028 78);
+  --accent: var(--sun);
+  --accent-foreground: oklch(0.175 0.014 58);
+  --destructive: oklch(0.66 0.21 28);
+  --border: var(--ink);
+  --input: oklch(0.935 0.024 86 / 28%);
+  --ring: var(--flame);
+  --chart-1: var(--flame);
+  --chart-2: var(--cobalt);
+  --chart-3: var(--leaf);
+  --chart-4: var(--sun);
+  --chart-5: var(--ink);
+  --radius: 0.7rem;
+  --sidebar: oklch(0.225 0.016 58);
+  --sidebar-foreground: var(--ink);
+  --sidebar-primary: var(--flame);
+  --sidebar-primary-foreground: var(--primary-foreground);
+  --sidebar-accent: var(--muted);
+  --sidebar-accent-foreground: var(--ink);
+  --sidebar-border: var(--ink);
+  --sidebar-ring: var(--flame);
 }
 
 @layer base {
@@ -90,19 +112,48 @@
   }
   html {
     @apply font-sans scroll-smooth;
+    color-scheme: dark;
   }
   body {
     @apply bg-background text-foreground antialiased;
     background-image:
-      radial-gradient(60rem 40rem at 85% -10%, oklch(0.82 0.15 185 / 0.12), transparent 60%),
-      radial-gradient(50rem 35rem at -10% 100%, oklch(0.78 0.16 155 / 0.1), transparent 60%);
+      radial-gradient(oklch(0.935 0.024 86 / 0.09) 1.1px, transparent 1.1px),
+      radial-gradient(70rem 42rem at 100% -12%, oklch(0.825 0.165 88 / 0.13), transparent 62%),
+      radial-gradient(60rem 40rem at -12% 28%, oklch(0.685 0.22 35 / 0.14), transparent 60%);
+    background-size:
+      22px 22px,
+      100% 100%,
+      100% 100%;
     background-attachment: fixed;
   }
   ::selection {
-    background: oklch(0.82 0.15 185 / 0.3);
+    background: var(--flame);
+    color: var(--primary-foreground);
   }
   button:not(:disabled),
   [role="button"]:not(:disabled) {
     cursor: pointer;
+  }
+  :where(a, [role="button"]):focus-visible {
+    outline: 3px solid var(--ring);
+    outline-offset: 3px;
+    border-radius: 0.5rem;
+  }
+}
+
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@layer utilities {
+  .marquee-track {
+    animation: marquee 42s linear infinite;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .marquee-track {
+      animation: none;
+    }
   }
 }
