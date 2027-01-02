@@ -11,7 +11,7 @@ export default function Logo({ className }: { className?: string }) {
       )}
       aria-label="Bio-Conclave home"
     >
-      <span className="flex size-9 shrink-0 items-center justify-center rounded-xl border-2 border-ink bg-flame text-primary-foreground shadow-[2px_2px_0_0_var(--ink)] transition-transform duration-200 group-hover:-rotate-6">
+      <span className="flex size-9 shrink-0 items-center justify-center rounded-xl border-2 border-ink bg-signal text-primary-foreground shadow-[2px_2px_0_0_var(--ink)] transition-transform duration-200 group-hover:-rotate-6">
         <Dna className="size-5" strokeWidth={2.5} aria-hidden="true" />
       </span>
       <span className="flex flex-col leading-none">

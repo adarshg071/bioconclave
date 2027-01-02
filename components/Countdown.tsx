@@ -28,30 +28,57 @@ function getTimeLeft(target: number, now: number) {
 
 const pad = (n: number) => String(n).padStart(2, "0");
 
-// Dark ink dots that sit on top of the vermilion stage.
-const dotsBackground = {
+// Faint blueprint grid laid over the cyan stage.
+const gridBackground = {
   backgroundImage:
-    "radial-gradient(oklch(0.17 0.014 58 / 0.55) 1.5px, transparent 1.5px)",
-  backgroundSize: "18px 18px",
+    "linear-gradient(to right, oklch(0.16 0.022 258 / 0.13) 1px, transparent 1px), linear-gradient(to bottom, oklch(0.16 0.022 258 / 0.13) 1px, transparent 1px)",
+  backgroundSize: "28px 28px",
 };
 
 function Rings() {
   return (
-    <svg
+    <div
       aria-hidden="true"
-      viewBox="0 0 600 600"
-      className="pointer-events-none absolute -top-32 -right-32 size-[24rem] text-paper opacity-[0.16] sm:-top-44 sm:-right-44 sm:size-[38rem]"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="3"
+      className="pointer-events-none absolute -top-32 -right-32 size-[24rem] text-paper opacity-[0.18] sm:-top-44 sm:-right-44 sm:size-[38rem]"
     >
-      <circle cx="300" cy="300" r="288" />
-      <circle cx="300" cy="300" r="228" />
-      <circle cx="300" cy="300" r="168" />
-      <circle cx="300" cy="300" r="108" />
-      <circle cx="300" cy="300" r="48" />
-      <path d="M12 300h576M300 12v576" strokeWidth="2" strokeDasharray="4 14" />
-    </svg>
+      <svg
+        viewBox="0 0 600 600"
+        className="size-full"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="3"
+      >
+        <circle cx="300" cy="300" r="288" />
+        <circle cx="300" cy="300" r="228" />
+        <circle cx="300" cy="300" r="168" />
+        <circle cx="300" cy="300" r="108" />
+        <circle cx="300" cy="300" r="48" />
+        <path d="M12 300h576M300 12v576" strokeWidth="2" strokeDasharray="4 14" />
+        {/* Dial ticks around the outer ring (rounded so SSR and client match) */}
+        {Array.from({ length: 36 }, (_, i) => {
+          const angle = (i * 10 * Math.PI) / 180;
+          const inner = i % 3 === 0 ? 262 : 272;
+          const sin = Math.sin(angle);
+          const cos = Math.cos(angle);
+          const round = (n: number) => Number(n.toFixed(2));
+          return (
+            <line
+              key={i}
+              x1={round(300 + sin * inner)}
+              y1={round(300 - cos * inner)}
+              x2={round(300 + sin * 288)}
+              y2={round(300 - cos * 288)}
+              strokeWidth={i % 3 === 0 ? 4 : 2}
+            />
+          );
+        })}
+        {/* Slow radar sweep */}
+        <g className="spin-slow" style={{ transformOrigin: "300px 300px" }}>
+          <path d="M300 300V72" strokeWidth="4" />
+          <circle cx="300" cy="132" r="8" fill="currentColor" stroke="none" />
+        </g>
+      </svg>
+    </div>
   );
 }
 
@@ -62,13 +89,14 @@ function Ticker({ event }: { event: EventItem }) {
     "48-hour sprint",
     `Prize pool ${event.prize}`,
     `${event.mode} · ${event.venue}`,
-    "Registrations opening soon",
+    `Tracks · ${event.tags.join(" / ")}`,
+    event.statusLabel,
   ];
 
   return (
     <div
       aria-hidden="true"
-      className="relative overflow-hidden border-b-2 border-ink bg-ink py-2.5 text-paper"
+      className="relative overflow-hidden border-b-2 border-ink bg-paper py-2.5 text-ink"
     >
       <div className="marquee-track flex w-max">
         {[0, 1].map((copy) => (
@@ -77,9 +105,9 @@ function Ticker({ event }: { event: EventItem }) {
             className="flex shrink-0 items-center gap-5 pr-5 font-mono text-[10px] font-bold tracking-[0.22em] whitespace-nowrap uppercase sm:text-[11px]"
           >
             {items.map((item) => (
-              <span key={item} className="flex items-center gap-5">
+              <span key={item} className="flex items-center gap-2">
+                <span className="text-signal">{"//"}</span>
                 <span>{item}</span>
-                <span className="size-1.5 rotate-45 bg-flame" />
               </span>
             ))}
           </div>
@@ -118,15 +146,19 @@ export default function Countdown({ event }: { event: EventItem }) {
   return (
     <section
       id="countdown"
-      className="relative scroll-mt-24 overflow-hidden rounded-[1.75rem] border-2 border-ink bg-flame text-paper shadow-[6px_6px_0_0_var(--ink)] sm:rounded-[2.25rem] sm:shadow-[12px_12px_0_0_var(--ink)]"
+      className="relative scroll-mt-24 overflow-hidden rounded-[1.75rem] border-2 border-ink bg-signal text-paper shadow-[6px_6px_0_0_var(--ink)] sm:rounded-[2.25rem] sm:shadow-[12px_12px_0_0_var(--ink)]"
     >
       <Ticker event={event} />
 
       <div className="relative overflow-hidden p-5 sm:p-8 lg:p-12">
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 opacity-[0.13]"
-          style={dotsBackground}
+          className="pointer-events-none absolute inset-0"
+          style={gridBackground}
+        />
+        <div
+          aria-hidden="true"
+          className="scan-beam pointer-events-none absolute inset-0"
         />
         <Rings />
 
@@ -135,13 +167,13 @@ export default function Countdown({ event }: { event: EventItem }) {
           <div className="flex flex-wrap items-center gap-2.5 sm:gap-3">
             <span className="inline-flex items-center gap-2 rounded-full border-2 border-ink bg-paper px-3 py-1.5 font-mono text-[10px] font-bold tracking-[0.14em] text-ink uppercase shadow-[2px_2px_0_0_var(--ink)] sm:text-[11px]">
               <span className="relative flex size-2">
-                <span className="absolute inline-flex size-full animate-ping rounded-full bg-flame opacity-75" />
-                <span className="relative inline-flex size-2 rounded-full bg-flame" />
+                <span className="absolute inline-flex size-full animate-ping rounded-full bg-signal opacity-75" />
+                <span className="relative inline-flex size-2 rounded-full bg-signal" />
               </span>
               <span className="sr-only">Status: </span>
               {event.statusLabel}
             </span>
-            <span className="inline-flex items-center gap-1.5 rounded-full border-2 border-ink bg-sun px-3 py-1.5 font-mono text-[10px] font-bold tracking-[0.14em] text-paper uppercase shadow-[2px_2px_0_0_var(--ink)] sm:text-[11px]">
+            <span className="inline-flex items-center gap-1.5 rounded-full border-2 border-ink bg-volt px-3 py-1.5 font-mono text-[10px] font-bold tracking-[0.14em] text-paper uppercase shadow-[2px_2px_0_0_var(--ink)] sm:text-[11px]">
               <MapPin className="size-3.5" aria-hidden="true" />
               {event.mode}
               <span className="hidden sm:inline">· {event.venue}</span>
@@ -192,7 +224,7 @@ export default function Countdown({ event }: { event: EventItem }) {
                     {isSeconds && (
                       <span
                         aria-hidden="true"
-                        className="size-1.5 animate-pulse rounded-full bg-flame"
+                        className="size-1.5 animate-pulse rounded-full bg-signal"
                       />
                     )}
                     {unit.label}
